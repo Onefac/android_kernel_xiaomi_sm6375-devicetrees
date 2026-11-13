@@ -124,6 +124,9 @@ endif
 
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 dtbo-$(CONFIG_ARCH_BLAIR) += display/blair-sde.dtbo
+ifeq ($(CONFIG_TARGET_PRODUCT_VEUX),y)
+dtbo-$(CONFIG_ARCH_BLAIR) += display/veux-sde-display-overlay.dtbo
+endif
 endif
 
 ifeq ($(CONFIG_ARCH_SA8155), y)
