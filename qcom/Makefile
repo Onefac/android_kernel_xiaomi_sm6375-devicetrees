@@ -253,6 +253,10 @@ BLAIR_BOARDS += \
 		 blair-mtp-nopmi-overlay.dtbo \
 		 blair-qrd-nopmi-overlay.dtbo
 
+ifeq ($(CONFIG_TARGET_PRODUCT_VEUX),y)
+BLAIR_BOARDS += veux-sm6375-overlay.dtbo
+endif
+
 APQ_BLAIR_BOARDS += \
 		 blairp-mtp-overlay.dtbo \
 		 blairp-qrd-overlay.dtbo \
