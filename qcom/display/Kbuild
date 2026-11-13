@@ -123,7 +123,8 @@ dtbo-$(CONFIG_ARCH_PITTI) += display/pitti-sde.dtbo \
 endif
 
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
-dtbo-$(CONFIG_ARCH_BLAIR) += display/blair-sde.dtbo
+dtbo-$(CONFIG_ARCH_BLAIR) += display/blair-sde.dtbo \
+		display/veux-sde-display-overlay.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_SA8155), y)
