@@ -1,7 +1,4 @@
 #include "blair-sde-display-pinctrl.dtsi"
-#include "dsi_panel_o19_36_03_0b_fhd_video.dtsi"
-#include "dsi_panel_o19_42_02_0a_fhd_video.dtsi"
-#include "dsi_panel_o19_dummy_lcd.dtsi"
 &soc {
 	dsi_panel_pwr_supply_sim: dsi_panel_pwr_supply_sim {
 		#address-cells = <1>;
@@ -141,62 +138,11 @@
 		//qcom,panel-te-source = <0>;
 
 		qcom,mdp = <&mdss_mdp>;
-                qcom,dsi-default-panel = <&dsi_panel_o19_42_02_0a_fhd_video &dsi_panel_o19_36_03_0b_fhd_video &dsi_panel_o19_dummy_lcd>;
 	};
 
 	thermal_screen: thermal-screen {
-		panel = <&dsi_panel_o19_42_02_0a_fhd_video &dsi_panel_o19_36_03_0b_fhd_video &dsi_panel_o19_dummy_lcd>;
         };
 
 	charger_screen: charger-screen {
-		panel = <&dsi_panel_o19_42_02_0a_fhd_video &dsi_panel_o19_36_03_0b_fhd_video &dsi_panel_o19_dummy_lcd>;
-	};
-};
-
-&dsi_panel_o19_dummy_lcd {
-	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
-	qcom,mdss-dsi-display-timings {
-		timing@0 {
-			qcom,mdss-dsi-panel-phy-timings = [00 1C 08 07 17 22 07
-				07 08 02 04 00 19 0C];
-			qcom,display-topology = <1 1 1>;
-			qcom,default-topology-index = <0>;
-		};
-	};
-};
-
-&dsi_panel_o19_36_03_0b_fhd_video {
-	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
-	qcom,mdss-dsi-display-timings {
-		timing@120 {
-			qcom,mdss-dsi-panel-phy-timings = [00 1C 08 07 17 16 07
-				07 08 02 04 00 19 0C];
-			qcom,display-topology = <1 1 1>;
-			qcom,default-topology-index = <0>;
-		};
-		timing@144 {
-			qcom,mdss-dsi-panel-phy-timings = [00 1C 08 07 17 16 07
-				07 08 02 04 00 19 0C];
-			qcom,display-topology = <1 1 1>;
-			qcom,default-topology-index = <0>;
-		};
-	};
-};
-
-&dsi_panel_o19_42_02_0a_fhd_video {
-	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
-	qcom,mdss-dsi-display-timings {
-		timing@144 {
-			qcom,mdss-dsi-panel-phy-timings = [00 24 0A 0A 1A 18 0A
-				0A 09 02 04 00 1E 0F];
-			qcom,display-topology = <1 1 1>;
-			qcom,default-topology-index = <0>;
-		};
-		timing@120 {
-			qcom,mdss-dsi-panel-phy-timings = [00 24 0A 0A 1A 18 0A
-				0A 09 02 04 00 1E 0F];
-			qcom,display-topology = <1 1 1>;
-			qcom,default-topology-index = <0>;
-		};
 	};
 };
