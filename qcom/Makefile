@@ -251,7 +251,8 @@ BLAIR_BOARDS += \
 		 blair-atp-overlay.dtbo \
 		 blair-mtp-usbc-overlay.dtbo \
 		 blair-mtp-nopmi-overlay.dtbo \
-		 blair-qrd-nopmi-overlay.dtbo
+		 blair-qrd-nopmi-overlay.dtbo \
+		 veux-sm6375-overlay.dtbo
 
 APQ_BLAIR_BOARDS += \
 		 blairp-mtp-overlay.dtbo \

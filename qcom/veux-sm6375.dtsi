@@ -1,0 +1,62 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2026, The LineageOS Project
+ */
+
+#include <dt-bindings/gpio/gpio.h>
+
+&pil_adsp_mem {
+	reg = <0x0 0x86700000 0x0 0x2c00000>;
+};
+
+&pil_cdsp_mem {
+	reg = <0x0 0x89300000 0x0 0x1e00000>;
+};
+
+&pil_video_mem {
+	reg = <0x0 0x8b100000 0x0 0x500000>;
+};
+
+&pil_ipa_fw_mem {
+	reg = <0x0 0x8b600000 0x0 0x10000>;
+};
+
+&pil_ipa_gsi_mem {
+	reg = <0x0 0x8b610000 0x0 0xa000>;
+};
+
+&pil_gpu_micro_code_mem {
+	reg = <0x0 0x8b61a000 0x0 0x2000>;
+};
+
+&qseecom_mem {
+	size = <0x0 0x1400000>;
+};
+
+&qseecom_ta_mem {
+	size = <0x0 0x1000000>;
+};
+
+&qcom {
+	pmsg-size = <0x100000>;
+	console-size = <0x100000>;
+};
+
+&sdhc_2 {
+	cd-gpios = <&tlmm 94 GPIO_ACTIVE_HIGH>;
+};
+
+&usb2_phy0 {
+	qcom,param-override-seq =
+		<0xc7 0x6c	/* override_x0 */
+		 0xcc 0x70	/* override_x1 */
+		 0x2e 0x74>;	/* override x2 */
+};
+
+&qupv3_se8_i2c {
+	/delete-node/ focaltech@38;
+};
+
+&qupv3_se10_i2c {
+	/delete-node/ awinic@64;
+};
