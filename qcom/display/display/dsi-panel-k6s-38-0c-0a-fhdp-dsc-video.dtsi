@@ -39,6 +39,7 @@
 		qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
 		qcom,panel-supply-entries = <&dsi_panel_pwr_supply_avdd>;
 		qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_dcs";
+		qcom,mdss-dsi-bl-inverted-dbv;
 		qcom,mdss-dsi-bl-min-level = <4>;
 		qcom,mdss-dsi-bl-max-level = <2047>;
 		qcom,mdss-brightness-max-level = <2047>;
