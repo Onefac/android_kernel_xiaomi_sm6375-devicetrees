@@ -4,6 +4,7 @@
  */
 
 #include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/irq.h>
 
 &pil_adsp_mem {
 	reg = <0x0 0x86700000 0x0 0x2c00000>;
@@ -86,4 +87,36 @@
 
 &qupv3_se10_i2c {
 	/delete-node/ awinic@64;
+
+	bq25890@6a {
+		compatible = "ti,bq25890";
+		reg = <0x6a>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <99 IRQ_TYPE_EDGE_FALLING>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&bq25890_int_default>;
+		ti,battery-regulation-voltage = <4450000>;
+		ti,charge-current = <2000000>;
+		ti,termination-current = <256000>;
+		ti,precharge-current = <128000>;
+		ti,minimum-sys-voltage = <3500000>;
+		ti,boost-voltage = <5300000>;
+		ti,boost-max-current = <2100000>;
+	};
+};
+
+&tlmm {
+	bq25890_int_default: bq25890_int_default {
+		mux {
+			pins = "gpio99";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio99";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
 };
