@@ -42,6 +42,10 @@
 	console-size = <0x100000>;
 };
 
+&{/soc/qcom,rmtfs_sharedmem@0} {
+	reg = <0x0 0x300000>;
+};
+
 &sdhc_2 {
 	cd-gpios = <&tlmm 94 GPIO_ACTIVE_HIGH>;
 };
