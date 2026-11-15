@@ -112,6 +112,7 @@
 		ti,minimum-sys-voltage = <3500000>;
 		ti,boost-voltage = <5300000>;
 		ti,boost-max-current = <2100000>;
+		linux,skip-reset;
 	};
 
 	rt1711h@4e {
