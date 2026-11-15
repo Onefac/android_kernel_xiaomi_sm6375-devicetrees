@@ -85,6 +85,15 @@
 	};
 };
 
+&qupv3_se0_i2c {
+	status = "okay";
+
+	bq27z561@55 {
+		compatible = "ti,bq27z561";
+		reg = <0x55>;
+	};
+};
+
 &qupv3_se10_i2c {
 	/delete-node/ awinic@64;
 
