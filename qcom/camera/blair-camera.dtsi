@@ -62,12 +62,12 @@
 	cam_flash_hwen_active: cam_flash_hwen_active {
 		/* HWEN */
 		mux {
-			pins = "gpio101", "gpio102";
+			pins = "gpio52";
 			function = "gpio";
 		};
 
 		config {
-			pins = "gpio101", "gpio102";
+			pins = "gpio52";
 			bias-disable; /* No PULL */
 			drive-strength = <2>; /* 2 MA */
 		};
@@ -76,12 +76,12 @@
 	cam_flash_hwen_suspend: cam_flash_hwen_suspend {
 		/* HWEN */
 		mux {
-			pins = "gpio101", "gpio102";
+			pins = "gpio52";
 			function = "gpio";
 		};
 
 		config {
-			pins = "gpio101", "gpio102";
+			pins = "gpio52";
 			bias-pull-down; /* PULL DOWN */
 			drive-strength = <2>; /* 2 MA */
 			output-low;
@@ -375,12 +375,12 @@
 	cam_sensor_rear1_reset_active: cam_sensor_rear1_reset_active {
 		/* RESET1 */
 		mux {
-			pins = "gpio47";
+			pins = "gpio35";
 			function = "gpio";
 		};
 
 		config {
-			pins = "gpio47";
+			pins = "gpio35";
 			bias-disable; /* No PULL */
 			drive-strength = <2>; /* 2 MA */
 		};
@@ -389,12 +389,12 @@
 	cam_sensor_rear1_reset_suspend: cam_sensor_rear1_reset_suspend {
 		/* RESET1 */
 		mux {
-			pins = "gpio47";
+			pins = "gpio35";
 			function = "gpio";
 		};
 
 		config {
-			pins = "gpio47";
+			pins = "gpio35";
 			bias-pull-down; /* PULL DOWN */
 			drive-strength = <2>; /* 2 MA */
 			output-low;
