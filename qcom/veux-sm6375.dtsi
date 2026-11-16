@@ -661,6 +661,20 @@
 		};
 	};
 
+	usb_switch1_hog {
+		gpio-hog;
+		gpios = <24 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "usb-switch1";
+	};
+
+	usb_switch2_hog {
+		gpio-hog;
+		gpios = <101 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "usb-switch2";
+	};
+
 	nfc {
 		nfc_int_active: nfc_int_active {
 			mux {
