@@ -511,3 +511,10 @@
 		};
 	};
 };
+
+&thermal_zones {
+	/* PM6125 GPIO2 reads ~95 C at idle, no thermal config uses it */
+	rear-cam-therm {
+		status = "disabled";
+	};
+};
