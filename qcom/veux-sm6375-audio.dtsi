@@ -119,6 +119,7 @@
 			clock-names = "lpass_audio_hw_vote";
 			clocks = <&lpass_audio_hw_vote 0>;
 			qcom,swr_master_id = <3>;
+			qcom,swr-master-version = <0x01060000>;
 			qcom,swrm-hctl-reg = <0xa7ec100>;
 			qcom,mipi-sdw-block-packing-mode = <1>;
 			swrm-io-base = <0xa740000 0x0>;
@@ -169,6 +170,7 @@
 			clock-names = "lpass_audio_hw_vote";
 			clocks = <&lpass_audio_hw_vote 0>;
 			qcom,swr_master_id = <2>;
+			qcom,swr-master-version = <0x01060000>;
 			qcom,swrm-hctl-reg = <0xa6a9098>;
 			qcom,mipi-sdw-block-packing-mode = <1>;
 			swrm-io-base = <0xa610000 0x0>;
