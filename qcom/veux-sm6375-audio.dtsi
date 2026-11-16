@@ -230,3 +230,53 @@
 	adsp-fw-names = "adsp2";
 	adsp-fw-bit-values = <1>;
 };
+
+&qupv3_se10_i2c {
+	aw882x_i2c_34: aw882xx_smartpa@34 {
+		status = "ok";
+		compatible = "awinic,aw882xx_smartpa";
+		reg = <0x34>;
+		irq-gpio = <&tlmm 59 0x2008>;
+		dc-flag = <0>;
+		sound-channel = <0>;
+		aw-tx-topo-id = <0x1000ff00>;
+		aw-rx-topo-id = <0x1000ff01>;
+		aw-tx-port-id = <4099>;
+		aw-rx-port-id = <4098>;
+		aw-re-min = <4000>;
+		aw-re-max = <30000>;
+		aw-cali-mode = "aw_attr";
+	};
+
+	aw882x_i2c_35: aw882xx_smartpa@35 {
+		status = "ok";
+		compatible = "awinic,aw882xx_smartpa";
+		reg = <0x35>;
+		irq-gpio = <&tlmm 60 0x2008>;
+		dc-flag = <0>;
+		sound-channel = <1>;
+		aw-tx-topo-id = <0x1000ff00>;
+		aw-rx-topo-id = <0x1000ff01>;
+		aw-tx-port-id = <4099>;
+		aw-rx-port-id = <4098>;
+		aw-re-min = <4000>;
+		aw-re-max = <30000>;
+		aw-cali-mode = "aw_attr";
+	};
+
+	fs19xx_i2c_34: fs19xx@34 {
+		compatible = "foursemi,fs19xx";
+		reg = <0x36>;
+		irq-gpio = <&tlmm 59 0x2008>;
+		fsm,rst-gpio = <&tlmm 12 0>;
+		status = "okay";
+	};
+
+	fs19xx_i2c_35: fs19xx@35 {
+		compatible = "foursemi,fs19xx";
+		reg = <0x37>;
+		irq-gpio = <&tlmm 60 0x2008>;
+		fsm,rst-gpio = <&tlmm 11 0>;
+		status = "okay";
+	};
+};
