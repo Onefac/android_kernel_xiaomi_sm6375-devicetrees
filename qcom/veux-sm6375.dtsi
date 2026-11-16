@@ -223,6 +223,61 @@
 		compatible = "ti,bq27z561";
 		reg = <0x55>;
 	};
+
+	sc8551_slave: sc8551-charger@66 {
+		compatible = "sc,sc8551-slave";
+		reg = <0x66>;
+		#io-channel-cells = <1>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <38 IRQ_TYPE_NONE>;
+		sc,sc8551,bat-therm-disable = <0>;
+		sc,sc8551,bus-therm-disable = <0>;
+		sc,sc8551,bat-ovp-threshold = <4575>;
+		sc,sc8551,bat-ovp-alarm-threshold = <4400>;
+		sc,sc8551,bat-ocp-threshold = <8000>;
+		sc,sc8551,bat-ocp-alarm-threshold = <7500>;
+		sc,sc8551,bus-ovp-threshold = <12000>;
+		sc,sc8551,bus-ovp-alarm-threshold = <11000>;
+		sc,sc8551,bus-ocp-threshold = <3750>;
+		sc,sc8551,bus-ocp-alarm-threshold = <3500>;
+		sc,sc8551,bat-ucp-alarm-threshold = <2000>;
+		sc,sc8551,bat-therm-threshold = <0x15>;
+		sc,sc8551,bus-therm-threshold = <0x15>;
+		sc,sc8551,die-therm-threshold = <125>;
+		sc,sc8551,ac-ovp-threshold = <13>;
+		sc,sc8551,sense-resistor-mohm = <5>;
+	};
+
+	ln8000_slave: ln8000-charger@51 {
+		compatible = "lionsemi,ln8000_2";
+		reg = <0x51>;
+		#io-channel-cells = <1>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <38 IRQ_TYPE_NONE>;
+		ln8000_charger,bat-therm-disable = <0>;
+		ln8000_charger,bus-therm-disable = <0>;
+		ln8000_charger,bat-ovp-threshold = <4575>;
+		ln8000_charger,bat-ovp-alarm-threshold = <4400>;
+		ln8000_charger,bat-ocp-threshold = <8000>;
+		ln8000_charger,bat-ocp-alarm-threshold = <7500>;
+		ln8000_charger,bus-ovp-threshold = <12800>;
+		ln8000_charger,bus-ovp-alarm-threshold = <11000>;
+		ln8000_charger,bus-ocp-threshold = <3750>;
+		ln8000_charger,bus-ocp-alarm-threshold = <3500>;
+		ln8000_charger,bat-ucp-alarm-threshold = <2000>;
+		ln8000_charger,bat-therm-threshold = <0x15>;
+		ln8000_charger,bus-therm-threshold = <0x15>;
+		ln8000_charger,die-therm-threshold = <125>;
+		ln8000_charger,ac-ovp-threshold = <13>;
+		ln8000_charger,sense-resistor-mohm = <5>;
+		ln8000_charger,tdie-prot-disable;
+		ln8000_charger,tbus-mon-disable;
+		ln8000_charger,tbat-mon-disable;
+		ln8000_charger,iin-reg-disable;
+		ln8000_charger,tdie-reg-disable;
+		ln8000_charger,vbat-reg-disable;
+		ln8000_charger,revcurr-prot-disable;
+	};
 };
 
 &qupv3_se10_i2c {
@@ -243,6 +298,63 @@
 		ti,boost-voltage = <5300000>;
 		ti,boost-max-current = <2100000>;
 		linux,skip-reset;
+	};
+
+	sc8551_master: sc8551-charger@66 {
+		compatible = "sc,sc8551-master";
+		reg = <0x66>;
+		#io-channel-cells = <1>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <87 IRQ_TYPE_NONE>;
+		sc,sc8551,bat-therm-disable = <0>;
+		sc,sc8551,bus-therm-disable = <0>;
+		sc,sc8551,bat-ovp-threshold = <4575>;
+		sc,sc8551,bat-ovp-alarm-threshold = <4400>;
+		sc,sc8551,bat-ocp-threshold = <8000>;
+		sc,sc8551,bat-ocp-alarm-threshold = <7500>;
+		sc,sc8551,bus-ovp-threshold = <12000>;
+		sc,sc8551,bus-ovp-alarm-threshold = <11000>;
+		sc,sc8551,bus-ocp-threshold = <3750>;
+		sc,sc8551,bus-ocp-alarm-threshold = <3500>;
+		sc,sc8551,bat-ucp-alarm-threshold = <2000>;
+		sc,sc8551,bat-therm-threshold = <0x15>;
+		sc,sc8551,bus-therm-threshold = <0x15>;
+		sc,sc8551,die-therm-threshold = <125>;
+		sc,sc8551,ac-ovp-threshold = <13>;
+		sc,sc8551,sense-resistor-mohm = <5>;
+	};
+
+	ln8000_master: ln8000-charger@51 {
+		compatible = "lionsemi,ln8000";
+		reg = <0x51>;
+		#io-channel-cells = <1>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <87 IRQ_TYPE_NONE>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ln8000_int_default>;
+		ln8000_charger,bat-therm-disable = <0>;
+		ln8000_charger,bus-therm-disable = <0>;
+		ln8000_charger,bat-ovp-threshold = <4575>;
+		ln8000_charger,bat-ovp-alarm-threshold = <4400>;
+		ln8000_charger,bat-ocp-threshold = <8000>;
+		ln8000_charger,bat-ocp-alarm-threshold = <7500>;
+		ln8000_charger,bus-ovp-threshold = <12800>;
+		ln8000_charger,bus-ovp-alarm-threshold = <11000>;
+		ln8000_charger,bus-ocp-threshold = <3750>;
+		ln8000_charger,bus-ocp-alarm-threshold = <3500>;
+		ln8000_charger,bat-ucp-alarm-threshold = <2000>;
+		ln8000_charger,bat-therm-threshold = <0x15>;
+		ln8000_charger,bus-therm-threshold = <0x15>;
+		ln8000_charger,die-therm-threshold = <125>;
+		ln8000_charger,ac-ovp-threshold = <13>;
+		ln8000_charger,sense-resistor-mohm = <5>;
+		ln8000_charger,tdie-prot-disable;
+		ln8000_charger,tbus-mon-disable;
+		ln8000_charger,tbat-mon-disable;
+		ln8000_charger,iin-reg-disable;
+		ln8000_charger,tdie-reg-disable;
+		ln8000_charger,vbat-reg-disable;
+		ln8000_charger,revcurr-prot-disable;
 	};
 
 	rt1711h@4e {
@@ -376,6 +488,34 @@
 		};
 	};
 
+	ln8000_int_default: ln8000_int_default {
+		mux {
+			pins = "gpio87";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio87";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+
+	ln8000_int2_default: ln8000_int2_default {
+		mux {
+			pins = "gpio38";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio38";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+
 	msm_gpio_17: msm_gpio_17 {
 		mux {
 			pins = "gpio17";
@@ -428,6 +568,34 @@
 			pins = "gpio100";
 			drive-strength = <2>;
 			bias-pull-up;
+		};
+	};
+
+	sc8551_int_default: sc8551_int_default {
+		mux {
+			pins = "gpio87";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio87";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+
+	sc8551_int2_default: sc8551_int2_default {
+		mux {
+			pins = "gpio38";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio38";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
 		};
 	};
 
