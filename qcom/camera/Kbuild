@@ -2,6 +2,8 @@ DTC_INCLUDE += $(srctree)/../sm6375-modules/qcom/opensource/camera-kernel
 
 include $(srctree)/$(src)/config/pineapple.mk
 
+dtbo-$(CONFIG_ARCH_BLAIR)	+= blair-camera.dtbo
+
 always-y	:= $(dtbo-y) $(dtb-y)
 subdir-y	:= $(dts-dirs)
 clean-files	:= *.dtb *.dtbo
