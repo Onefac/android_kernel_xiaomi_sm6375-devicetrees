@@ -9,6 +9,7 @@
 #include "blair-qrd-nopmi.dtsi"
 #include "audio/holi-legacy-audio.dtsi"
 #include "veux-sm6375.dtsi"
+#include "veux-sm6375-audio.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. VEUX QRD NOPMI";
