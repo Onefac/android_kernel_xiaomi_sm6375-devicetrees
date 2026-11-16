@@ -303,6 +303,10 @@
 		ti,boost-voltage = <5300000>;
 		ti,boost-max-current = <2100000>;
 		linux,skip-reset;
+
+		usb_otg_vbus: usb-otg-vbus {
+			regulator-name = "usb_otg_vbus";
+		};
 	};
 
 	sc8551_master: sc8551-charger@66 {
@@ -371,12 +375,15 @@
 		interrupts = <100 IRQ_TYPE_LEVEL_LOW>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&rt1711h_int_n>;
+		vbus-supply = <&otg_vbus>;
 
 		connector {
 			compatible = "usb-c-connector";
 			label = "USB-C";
 			data-role = "device";
-			power-role = "sink";
+			power-role = "dual";
+			try-power-role = "sink";
+			source-pdos = <PDO_FIXED(5000, 1500, PDO_FIXED_USB_COMM)>;
 			sink-pdos = <PDO_FIXED(5000, 2000, 0)
 				     PDO_PPS_APDO(3300, 11000, 3000)>;
 			op-sink-microwatt = <2500000>;
@@ -404,6 +411,18 @@
 };
 
 &soc {
+	otg_vbus: regulator-otg-vbus {
+		compatible = "regulator-fixed";
+		regulator-name = "otg_vbus";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		gpio = <&tlmm 98 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		vin-supply = <&usb_otg_vbus>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&otg_en_default>;
+	};
+
 	qcom_cp_manager {
 		compatible = "qcom,cp_manager";
 		tcpc = <&rt1711h>;
@@ -658,6 +677,20 @@
 			drive-strength = <2>;
 			bias-pull-up;
 			input-enable;
+		};
+	};
+
+	otg_en_default: otg_en_default {
+		mux {
+			pins = "gpio98";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio98";
+			drive-strength = <2>;
+			bias-disable;
+			output-low;
 		};
 	};
 
