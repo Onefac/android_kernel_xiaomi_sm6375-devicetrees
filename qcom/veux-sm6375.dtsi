@@ -8,6 +8,12 @@
 #include <dt-bindings/interrupt-controller/irq.h>
 #include <dt-bindings/usb/pd.h>
 
+&{/aliases} {
+	i2c3 = "/soc/qcom,qupv3_1_geni_se@4cc0000/i2c@4c90000";
+	i2c4 = "/soc/qcom,qupv3_0_geni_se@4ac0000/i2c@4a80000";
+	i2c5 = "/soc/qcom,qupv3_1_geni_se@4cc0000/i2c@4c88000";
+};
+
 &pil_adsp_mem {
 	reg = <0x0 0x86700000 0x0 0x2c00000>;
 };
