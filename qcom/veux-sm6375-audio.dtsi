@@ -280,3 +280,73 @@
 		status = "okay";
 	};
 };
+
+&holi_snd {
+	qcom,model = "holi-qrdsku1-snd-card";
+	qcom,sku-model = "holi-qrdsku1-snd-card";
+	qcom,msm-mi2s-master = <1 1 1 1>;
+	qcom,wcn-btfm = <1>;
+	qcom,tdm-max-slots = <4>;
+	qcom,audio-routing =
+		"AMIC1", "Analog Mic1",
+		"Analog Mic1", "MIC BIAS1",
+		"AMIC2", "Analog Mic2",
+		"Analog Mic2", "MIC BIAS2",
+		"AMIC3", "Analog Mic3",
+		"Analog Mic3", "MIC BIAS3",
+		"TX DMIC0", "Digital Mic0",
+		"TX DMIC0", "MIC BIAS1",
+		"TX DMIC1", "Digital Mic1",
+		"TX DMIC1", "MIC BIAS1",
+		"TX DMIC2", "Digital Mic2",
+		"TX DMIC2", "MIC BIAS3",
+		"TX DMIC3", "Digital Mic3",
+		"TX DMIC3", "MIC BIAS3",
+		"IN1_HPHL", "HPHL_OUT",
+		"IN2_HPHR", "HPHR_OUT",
+		"IN3_AUX", "AUX_OUT",
+		"RX_TX DEC0_INP", "TX DEC0 MUX",
+		"RX_TX DEC1_INP", "TX DEC1 MUX",
+		"RX_TX DEC2_INP", "TX DEC2 MUX",
+		"RX_TX DEC3_INP", "TX DEC3 MUX",
+		"TX SWR_INPUT", "WCD_TX_OUTPUT",
+		"VA SWR_INPUT", "VA_SWR_CLK",
+		"VA SWR_INPUT", "WCD_TX_OUTPUT",
+		"VA_AIF1 CAP", "VA_SWR_CLK",
+		"VA_AIF2 CAP", "VA_SWR_CLK",
+		"VA_AIF3 CAP", "VA_SWR_CLK",
+		"VA DMIC0", "Digital Mic0",
+		"VA DMIC1", "Digital Mic1",
+		"VA DMIC2", "Digital Mic2",
+		"VA DMIC3", "Digital Mic3",
+		"VA DMIC4", "Digital Mic4",
+		"VA DMIC5", "Digital Mic5",
+		"VA DMIC0", "VA MIC BIAS1",
+		"VA DMIC1", "VA MIC BIAS1",
+		"VA DMIC2", "VA MIC BIAS3",
+		"VA DMIC3", "VA MIC BIAS3";
+	qcom,msm-mbhc-hphl-swh = <1>;
+	qcom,msm-mbhc-gnd-swh = <1>;
+	qcom,cdc-dmic01-gpios = <&cdc_dmic01_gpios>;
+	qcom,cdc-dmic23-gpios = <&cdc_dmic23_gpios>;
+	nvmem-cells = <&adsp_variant>;
+	nvmem-cell-names = "adsp_variant";
+	asoc-codec = <&stub_codec>,
+		     <&bolero>,
+		     <&wcd937x_codec>,
+		     <&aw882x_i2c_34>,
+		     <&aw882x_i2c_35>,
+		     <&fs19xx_i2c_34>,
+		     <&fs19xx_i2c_35>;
+	asoc-codec-names =
+		"msm-stub-codec.1",
+		"bolero_codec",
+		"wcd937x_codec",
+		"aw882xx_smartpa.1-0034",
+		"aw882xx_smartpa.1-0035";
+	qcom,msm_audio_ssr_devs = <&audio_apr>,
+				  <&q6core>,
+				  <&lpi_tlmm>,
+				  <&bolero>;
+	qcom,sec-mi2s-gpios = <&cdc_sec_mi2s_gpios>;
+};
