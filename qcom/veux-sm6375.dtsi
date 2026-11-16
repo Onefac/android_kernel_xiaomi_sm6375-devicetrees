@@ -230,6 +230,8 @@
 		#io-channel-cells = <1>;
 		interrupt-parent = <&tlmm>;
 		interrupts = <38 IRQ_TYPE_NONE>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&sc8551_int2_default>;
 		sc,sc8551,bat-therm-disable = <0>;
 		sc,sc8551,bus-therm-disable = <0>;
 		sc,sc8551,bat-ovp-threshold = <4575>;
@@ -254,6 +256,8 @@
 		#io-channel-cells = <1>;
 		interrupt-parent = <&tlmm>;
 		interrupts = <38 IRQ_TYPE_NONE>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ln8000_int2_default>;
 		ln8000_charger,bat-therm-disable = <0>;
 		ln8000_charger,bus-therm-disable = <0>;
 		ln8000_charger,bat-ovp-threshold = <4575>;
@@ -306,6 +310,8 @@
 		#io-channel-cells = <1>;
 		interrupt-parent = <&tlmm>;
 		interrupts = <87 IRQ_TYPE_NONE>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&sc8551_int_default>;
 		sc,sc8551,bat-therm-disable = <0>;
 		sc,sc8551,bus-therm-disable = <0>;
 		sc,sc8551,bat-ovp-threshold = <4575>;
@@ -489,11 +495,6 @@
 	};
 
 	ln8000_int_default: ln8000_int_default {
-		mux {
-			pins = "gpio87";
-			function = "gpio";
-		};
-
 		config {
 			pins = "gpio87";
 			drive-strength = <2>;
@@ -503,11 +504,6 @@
 	};
 
 	ln8000_int2_default: ln8000_int2_default {
-		mux {
-			pins = "gpio38";
-			function = "gpio";
-		};
-
 		config {
 			pins = "gpio38";
 			drive-strength = <2>;
@@ -572,11 +568,6 @@
 	};
 
 	sc8551_int_default: sc8551_int_default {
-		mux {
-			pins = "gpio87";
-			function = "gpio";
-		};
-
 		config {
 			pins = "gpio87";
 			drive-strength = <2>;
@@ -586,11 +577,6 @@
 	};
 
 	sc8551_int2_default: sc8551_int2_default {
-		mux {
-			pins = "gpio38";
-			function = "gpio";
-		};
-
 		config {
 			pins = "gpio38";
 			drive-strength = <2>;
