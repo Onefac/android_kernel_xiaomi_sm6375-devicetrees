@@ -115,3 +115,9 @@
 &mdss_rotator {
 	status = "disabled";
 };
+
+&qupv3_se8_i2c {
+	focaltech@38 {
+		panel = <&dsi_m17_38_0c_0a_fhd_dsc_video &dsi_m17_k6s_38_0c_0a_fhd_dsc_video>;
+	};
+};
