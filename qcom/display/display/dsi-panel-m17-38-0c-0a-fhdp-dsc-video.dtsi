@@ -38,7 +38,6 @@
 		qcom,panel-read-enabled;
 		qcom,dsi-dyn-clk-enable;
 		qcom,dsi-dyn-clk-type = "constant-fps-adjust-vfp";
-		qcom,dsi-dyn-clk-list = <1099653120 1108000024>;
 		qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
 		qcom,panel-supply-entries = <&dsi_panel_pwr_supply_avdd>;
 		qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_dcs";
@@ -122,6 +121,7 @@
 				qcom,mdss-dsi-panel-phy-timings = [00 24 0a 0a 1a 19 09 0a 09 02 04 00 1e 0f];
 				qcom,display-topology = <1 1 1>;
 				qcom,default-topology-index = <0>;
+				qcom,dsi-dyn-clk-list = <1099653120 1108000024>;
 			};
 		};
 	};
