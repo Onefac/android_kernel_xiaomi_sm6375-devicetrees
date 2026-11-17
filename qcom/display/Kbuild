@@ -127,6 +127,9 @@ dtbo-$(CONFIG_ARCH_BLAIR) += display/blair-sde.dtbo
 ifeq ($(CONFIG_TARGET_PRODUCT_VEUX),y)
 dtbo-$(CONFIG_ARCH_BLAIR) += display/veux-sde-display-overlay.dtbo
 endif
+ifeq ($(CONFIG_TARGET_PRODUCT_GEMSTONE),y)
+dtbo-$(CONFIG_ARCH_BLAIR) += display/gemstone-sde-display-overlay.dtbo
+endif
 endif
 
 ifeq ($(CONFIG_ARCH_SA8155), y)
