@@ -372,6 +372,31 @@
 		};
 	};
 
+	fpc1020 {
+		compatible = "fpc,fpc1020";
+		interrupt-parent = <&tlmm>;
+		interrupts = <17 IRQ_TYPE_NONE>;
+		fpc,gpio_rst = <&tlmm 18 GPIO_ACTIVE_HIGH>;
+		fpc,gpio_irq = <&tlmm 17 GPIO_ACTIVE_HIGH>;
+		fpc,gpio_vdd = <&tlmm 12 GPIO_ACTIVE_HIGH>;
+		fpc,enable-on-boot;
+		pinctrl-names = "fpc1020_reset_reset", "fpc1020_reset_active", "fpc1020_irq_active";
+		pinctrl-0 = <&fpc_reset_low>;
+		pinctrl-1 = <&fpc_reset_high>;
+		pinctrl-2 = <&fpc_int_low>;
+		status = "ok";
+	};
+
+	goodix_fp {
+		compatible = "goodix,fingerprint";
+		interrupt-parent = <&tlmm>;
+		interrupts = <17 IRQ_TYPE_NONE>;
+		fp-gpio-irq = <&tlmm 17 GPIO_ACTIVE_HIGH>;
+		fp-gpio-reset = <&tlmm 18 GPIO_ACTIVE_HIGH>;
+		power_enable = <&tlmm 12 GPIO_ACTIVE_HIGH>;
+		status = "okay";
+	};
+
 	vibrator-leds {
 		compatible = "gpio-leds";
 
@@ -494,6 +519,49 @@
 				pins = "gpio6", "gpio8", "gpio7";
 				drive-strength = <2>;
 				bias-disable;
+			};
+		};
+	};
+	fpc_reset_int {
+		fpc_reset_low: fpc_reset_low {
+			mux {
+				pins = "gpio18";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio18";
+				drive-strength = <2>;
+				bias-disable;
+				output-low;
+			};
+		};
+
+		fpc_reset_high: fpc_reset_high {
+			mux {
+				pins = "gpio18";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio18";
+				drive-strength = <2>;
+				bias-disable;
+				output-high;
+			};
+		};
+
+		fpc_int_low: fpc_int_low {
+			mux {
+				pins = "gpio17";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio17";
+				drive-strength = <2>;
+				bias-pull-down;
+				input-enable;
 			};
 		};
 	};
