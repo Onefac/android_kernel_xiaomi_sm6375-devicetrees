@@ -371,6 +371,17 @@
 					   "ln_vbus_error_status";
 		};
 	};
+
+	vibrator-leds {
+		compatible = "gpio-leds";
+
+		vibrator {
+			label = "vibrator";
+			gpios = <&tlmm 100 GPIO_ACTIVE_HIGH>;
+			linux,default-trigger = "transient";
+			default-state = "off";
+		};
+	};
 };
 
 &tlmm {
