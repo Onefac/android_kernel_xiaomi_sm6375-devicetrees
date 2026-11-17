@@ -88,9 +88,9 @@
 				qcom,mdss-dsi-dispparam-flat-mode-on-command-state = "dsi_lp_mode";
 				qcom,mdss-dsi-dispparam-flat-mode-off-command = [39 01 00 00 00 00 03 f0 5a 5a 39 01 00 00 00 00 04 b0 00 88 b1 39 01 00 00 00 00 29 b1 27 0d fb 0f a4 86 01 ff 10 33 ff 10 ff 35 34 5a 0a 0a 0a 29 29 29 37 37 37 41 41 41 45 45 45 1b 2f da 18 74 80 00 00 22 39 01 00 00 00 00 03 f0 a5 a5];
 				qcom,mdss-dsi-dispparam-flat-mode-off-command-state = "dsi_lp_mode";
-				qcom,mdss-dsi-dispparam-bc-120hz-command = [39 00 00 00 00 00 03 f0 5a 5a 39 00 00 00 00 00 02 60 01 39 00 00 00 00 00 02 f7 0b 39 01 00 00 00 00 03 f0 a5 a5];
+				qcom,mdss-dsi-dispparam-bc-120hz-command = [39 00 00 40 00 00 03 f0 5a 5a 39 00 00 40 00 00 02 60 01 39 00 00 40 00 00 02 f7 0b 39 01 00 00 00 00 03 f0 a5 a5];
 				qcom,mdss-dsi-dispparam-bc-120hz-command-state = "dsi_lp_mode";
-				qcom,mdss-dsi-dispparam-bc-60hz-command = [39 00 00 00 00 00 03 f0 5a 5a 39 00 00 00 00 00 02 60 21 39 01 00 00 00 00 02 f7 0b];
+				qcom,mdss-dsi-dispparam-bc-60hz-command = [39 00 00 40 00 00 03 f0 5a 5a 39 00 00 40 00 00 02 60 21 39 01 00 00 00 00 02 f7 0b];
 				qcom,mdss-dsi-dispparam-bc-60hz-command-state = "dsi_hs_mode";
 				qcom,compression-mode = "dsc";
 				qcom,mdss-dsc-version = <17>;
