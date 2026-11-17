@@ -7,6 +7,7 @@
 /plugin/;
 
 #include "blair-qrd-nopmi.dtsi"
+#include "audio/holi-legacy-audio.dtsi"
 #include "gemstone-sm6375.dtsi"
 
 / {
