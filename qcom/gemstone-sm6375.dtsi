@@ -5,6 +5,7 @@
 
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/usb/pd.h>
 
 &{/aliases} {
 	i2c0 = "/soc/qcom,qupv3_0_geni_se@4ac0000/i2c@4a80000";
@@ -208,6 +209,26 @@
 	};
 };
 
+&qupv3_se10_i2c {
+	rt1711h@4e {
+		compatible = "richtek,rt1711h";
+		reg = <0x4e>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <59 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&rt1711h_int_n>;
+
+		connector {
+			compatible = "usb-c-connector";
+			label = "USB-C";
+			data-role = "device";
+			power-role = "sink";
+			sink-pdos = <PDO_FIXED(5000, 1500, 0)>;
+			op-sink-microwatt = <7500000>;
+		};
+	};
+};
+
 &tlmm {
 	bq25890_int_default: bq25890_int_default {
 		mux {
@@ -234,6 +255,19 @@
 			drive-strength = <2>;
 			bias-disable;
 			output-low;
+		};
+	};
+
+	rt1711h_int_n: rt1711h_int_n {
+		mux {
+			pins = "gpio59";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio59";
+			drive-strength = <2>;
+			bias-pull-up;
 		};
 	};
 };
