@@ -409,6 +409,16 @@
 	};
 };
 
+&qupv3_se2_spi {
+	status = "ok";
+
+	irled@0 {
+		compatible = "ir-spi-led";
+		reg = <0>;
+		spi-max-frequency = <19200000>;
+	};
+};
+
 &tlmm {
 	bq25890_int_default: bq25890_int_default {
 		mux {
