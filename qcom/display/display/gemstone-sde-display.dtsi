@@ -110,3 +110,8 @@
 &charger_screen {
 	panel = <&dsi_m17_38_0c_0a_fhd_dsc_video &dsi_m17_k6s_38_0c_0a_fhd_dsc_video>;
 };
+
+/* Offline rotator reads its status with its power domain off and panics */
+&mdss_rotator {
+	status = "disabled";
+};
