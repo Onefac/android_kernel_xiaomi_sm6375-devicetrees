@@ -217,3 +217,25 @@
 	adsp-fw-names = "adsp2";
 	adsp-fw-bit-values = <1>;
 };
+
+&qupv3_se10_i2c {
+	sipa_i2c@29 {
+		compatible = "si,sia81xx-i2c";
+		reg = <0x29>;
+		si,sipa-dev = <&si_pa_L>;
+	};
+};
+
+&{/} {
+	si_pa_L: si_pa.0 {
+		compatible = "si,sia81xx";
+		si,si_pa_type = "sia8159";
+		si,si_pa_disable_pin = <1>;
+		timer_task_hdl = <0>;
+		channel_num = <0>;
+		owi_mode = <1>;
+		en_x_filter = <0>;
+		en_dynamic_updata_vdd = <0>;
+		dynamic_updata_vdd_port = <0xb032>;
+	};
+};
