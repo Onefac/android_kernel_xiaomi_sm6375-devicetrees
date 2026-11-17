@@ -86,3 +86,56 @@
 		pinctrl-2 = <&pmx_ts_release>;
 	};
 };
+
+&qupv3_se7_i2c {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	bq25890@6a {
+		compatible = "ti,bq25890";
+		reg = <0x6a>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <48 IRQ_TYPE_EDGE_FALLING>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&bq25890_int_default &bq25890_en_default>;
+		ti,battery-regulation-voltage = <4450000>;
+		ti,charge-current = <3000000>;
+		ti,termination-current = <200000>;
+		ti,precharge-current = <128000>;
+		ti,minimum-sys-voltage = <3600000>;
+		ti,boost-voltage = <5000000>;
+		ti,boost-max-current = <1650000>;
+		ti,thermal-regulation-threshold = <120>;
+	};
+};
+
+&tlmm {
+	bq25890_int_default: bq25890_int_default {
+		mux {
+			pins = "gpio48";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio48";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+
+	bq25890_en_default: bq25890_en_default {
+		mux {
+			pins = "gpio53";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio53";
+			drive-strength = <2>;
+			bias-disable;
+			output-low;
+		};
+	};
+};
