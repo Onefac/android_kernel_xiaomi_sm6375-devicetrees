@@ -54,6 +54,18 @@
 	cd-gpios = <&tlmm 94 GPIO_ACTIVE_HIGH>;
 };
 
+&soc {
+	/* Touch eLDO enable, output voltage not described by stock */
+	touch_avdd_ldo: touch_avdd_ldo {
+		compatible = "regulator-fixed";
+		regulator-name = "touch_avdd_ldo";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&tlmm 49 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+	};
+};
+
 &qupv3_se8_i2c {
 	qcom,i2c-touch-active = "focaltech,fts_ts";
 
@@ -64,7 +76,7 @@
 		interrupts = <22 IRQ_TYPE_EDGE_FALLING>;
 		focaltech,reset-gpio = <&tlmm 21 GPIO_ACTIVE_LOW>;
 		focaltech,irq-gpio = <&tlmm 22 IRQ_TYPE_EDGE_FALLING>;
-		focaltech,avdd-gpio = <&tlmm 49 GPIO_ACTIVE_HIGH>;
+		vdd-supply = <&touch_avdd_ldo>;
 		focaltech,max-touch-number = <10>;
 		focaltech,display-coords = <0 0 10800 24000>;
 		pinctrl-names = "pmx_ts_active", "pmx_ts_suspend",
