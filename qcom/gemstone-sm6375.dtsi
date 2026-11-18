@@ -5,6 +5,13 @@
 
 #include <dt-bindings/gpio/gpio.h>
 
+&{/aliases} {
+	i2c0 = "/soc/qcom,qupv3_0_geni_se@4ac0000/i2c@4a80000";
+	i2c1 = "/soc/qcom,qupv3_1_geni_se@4cc0000/i2c@4c84000";
+	i2c2 = "/soc/qcom,qupv3_1_geni_se@4cc0000/i2c@4c88000";
+	i2c3 = "/soc/qcom,qupv3_1_geni_se@4cc0000/i2c@4c90000";
+};
+
 &pil_adsp_mem {
 	reg = <0x0 0x86700000 0x0 0x2800000>;
 };
