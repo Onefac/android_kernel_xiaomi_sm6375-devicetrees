@@ -190,12 +190,18 @@
 		cell-index = <0>;
 		compatible = "qcom,eeprom";
 		cam_clk-supply = <&gcc_camss_top_gdsc>;
-		regulator-names = "cam_clk";
+		cam_wl2866d_dvdd1-supply = <&wl2866d_dvdd1>;
+		cam_wl2866d_dvdd2-supply = <&wl2866d_dvdd2>;
+		cam_wl2866d_avdd1-supply = <&wl2866d_avdd1>;
+		cam_wl2866d_avdd2-supply = <&wl2866d_avdd2>;
+		regulator-names = "cam_clk", "cam_wl2866d_dvdd1",
+			"cam_wl2866d_dvdd2", "cam_wl2866d_avdd1",
+			"cam_wl2866d_avdd2";
 		rgltr-cntrl-support;
 		pwm-switch;
-		rgltr-min-voltage = <0>;
-		rgltr-max-voltage = <0>;
-		rgltr-load-current = <0>;
+		rgltr-min-voltage = <0 1050000 1200000 2800000 2800000>;
+		rgltr-max-voltage = <0 1050000 1200000 2800000 2800000>;
+		rgltr-load-current = <0 0 0 0 0>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
 		pinctrl-0 = <&cam_sensor_mclk0_active
@@ -223,12 +229,18 @@
 		cell-index = <3>;
 		compatible = "qcom,eeprom";
 		cam_clk-supply = <&gcc_camss_top_gdsc>;
-		regulator-names = "cam_clk";
+		cam_wl2866d_dvdd1-supply = <&wl2866d_dvdd1>;
+		cam_wl2866d_dvdd2-supply = <&wl2866d_dvdd2>;
+		cam_wl2866d_avdd1-supply = <&wl2866d_avdd1>;
+		cam_wl2866d_avdd2-supply = <&wl2866d_avdd2>;
+		regulator-names = "cam_clk", "cam_wl2866d_dvdd1",
+			"cam_wl2866d_dvdd2", "cam_wl2866d_avdd1",
+			"cam_wl2866d_avdd2";
 		rgltr-cntrl-support;
 		pwm-switch;
-		rgltr-min-voltage = <0>;
-		rgltr-max-voltage = <0>;
-		rgltr-load-current = <0>;
+		rgltr-min-voltage = <0 1050000 1200000 2800000 2800000>;
+		rgltr-max-voltage = <0 1050000 1200000 2800000 2800000>;
+		rgltr-load-current = <0 0 0 0 0>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
 		pinctrl-0 = <&cam_sensor_mclk1_active
@@ -263,12 +275,18 @@
 		eeprom-src = <&eeprom_rear>;
 		led-flash-src = <&led_flash_rear>;
 		cam_clk-supply = <&gcc_camss_top_gdsc>;
-		regulator-names = "cam_clk";
+		cam_wl2866d_dvdd1-supply = <&wl2866d_dvdd1>;
+		cam_wl2866d_dvdd2-supply = <&wl2866d_dvdd2>;
+		cam_wl2866d_avdd1-supply = <&wl2866d_avdd1>;
+		cam_wl2866d_avdd2-supply = <&wl2866d_avdd2>;
+		regulator-names = "cam_clk", "cam_wl2866d_dvdd1",
+			"cam_wl2866d_dvdd2", "cam_wl2866d_avdd1",
+			"cam_wl2866d_avdd2";
 		rgltr-cntrl-support;
 		pwm-switch;
-		rgltr-min-voltage = <0>;
-		rgltr-max-voltage = <0>;
-		rgltr-load-current = <0>;
+		rgltr-min-voltage = <0 1050000 1200000 2800000 2800000>;
+		rgltr-max-voltage = <0 1050000 1200000 2800000 2800000>;
+		rgltr-load-current = <0 0 0 0 0>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
 		pinctrl-0 = <&cam_sensor_mclk0_active
@@ -302,12 +320,18 @@
 		eeprom-src = <&eeprom_rear_aux2>;
 		led-flash-src = <&led_flash_rear_aux2>;
 		cam_clk-supply = <&gcc_camss_top_gdsc>;
-		regulator-names = "cam_clk";
+		cam_wl2866d_dvdd1-supply = <&wl2866d_dvdd1>;
+		cam_wl2866d_dvdd2-supply = <&wl2866d_dvdd2>;
+		cam_wl2866d_avdd1-supply = <&wl2866d_avdd1>;
+		cam_wl2866d_avdd2-supply = <&wl2866d_avdd2>;
+		regulator-names = "cam_clk", "cam_wl2866d_dvdd1",
+			"cam_wl2866d_dvdd2", "cam_wl2866d_avdd1",
+			"cam_wl2866d_avdd2";
 		rgltr-cntrl-support;
 		pwm-switch;
-		rgltr-min-voltage = <0>;
-		rgltr-max-voltage = <0>;
-		rgltr-load-current = <0>;
+		rgltr-min-voltage = <0 1050000 1200000 2800000 2800000>;
+		rgltr-max-voltage = <0 1050000 1200000 2800000 2800000>;
+		rgltr-load-current = <0 0 0 0 0>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
 		pinctrl-0 = <&cam_sensor_mclk1_active
@@ -337,12 +361,18 @@
 		cell-index = <2>;
 		compatible = "qcom,eeprom";
 		cam_clk-supply = <&gcc_camss_top_gdsc>;
-		regulator-names = "cam_clk";
+		cam_wl2866d_dvdd1-supply = <&wl2866d_dvdd1>;
+		cam_wl2866d_dvdd2-supply = <&wl2866d_dvdd2>;
+		cam_wl2866d_avdd1-supply = <&wl2866d_avdd1>;
+		cam_wl2866d_avdd2-supply = <&wl2866d_avdd2>;
+		regulator-names = "cam_clk", "cam_wl2866d_dvdd1",
+			"cam_wl2866d_dvdd2", "cam_wl2866d_avdd1",
+			"cam_wl2866d_avdd2";
 		rgltr-cntrl-support;
 		pwm-switch;
-		rgltr-min-voltage = <0>;
-		rgltr-max-voltage = <0>;
-		rgltr-load-current = <0>;
+		rgltr-min-voltage = <0 1050000 1200000 2800000 2800000>;
+		rgltr-max-voltage = <0 1050000 1200000 2800000 2800000>;
+		rgltr-load-current = <0 0 0 0 0>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
 		pinctrl-0 = <&cam_sensor_mclk3_active
@@ -370,12 +400,18 @@
 		cell-index = <1>;
 		compatible = "qcom,eeprom";
 		cam_clk-supply = <&gcc_camss_top_gdsc>;
-		regulator-names = "cam_clk";
+		cam_wl2866d_dvdd1-supply = <&wl2866d_dvdd1>;
+		cam_wl2866d_dvdd2-supply = <&wl2866d_dvdd2>;
+		cam_wl2866d_avdd1-supply = <&wl2866d_avdd1>;
+		cam_wl2866d_avdd2-supply = <&wl2866d_avdd2>;
+		regulator-names = "cam_clk", "cam_wl2866d_dvdd1",
+			"cam_wl2866d_dvdd2", "cam_wl2866d_avdd1",
+			"cam_wl2866d_avdd2";
 		rgltr-cntrl-support;
 		pwm-switch;
-		rgltr-min-voltage = <0>;
-		rgltr-max-voltage = <0>;
-		rgltr-load-current = <0>;
+		rgltr-min-voltage = <0 1050000 1200000 2800000 2800000>;
+		rgltr-max-voltage = <0 1050000 1200000 2800000 2800000>;
+		rgltr-load-current = <0 0 0 0 0>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
 		pinctrl-0 = <&cam_sensor_mclk2_active
@@ -408,12 +444,18 @@
 		sensor-position-yaw = <0>;
 		eeprom-src = <&eeprom_front>;
 		cam_clk-supply = <&gcc_camss_top_gdsc>;
-		regulator-names = "cam_clk";
+		cam_wl2866d_dvdd1-supply = <&wl2866d_dvdd1>;
+		cam_wl2866d_dvdd2-supply = <&wl2866d_dvdd2>;
+		cam_wl2866d_avdd1-supply = <&wl2866d_avdd1>;
+		cam_wl2866d_avdd2-supply = <&wl2866d_avdd2>;
+		regulator-names = "cam_clk", "cam_wl2866d_dvdd1",
+			"cam_wl2866d_dvdd2", "cam_wl2866d_avdd1",
+			"cam_wl2866d_avdd2";
 		rgltr-cntrl-support;
 		pwm-switch;
-		rgltr-min-voltage = <0>;
-		rgltr-max-voltage = <0>;
-		rgltr-load-current = <0>;
+		rgltr-min-voltage = <0 1050000 1200000 2800000 2800000>;
+		rgltr-max-voltage = <0 1050000 1200000 2800000 2800000>;
+		rgltr-load-current = <0 0 0 0 0>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
 		pinctrl-0 = <&cam_sensor_mclk3_active
@@ -447,12 +489,18 @@
 		eeprom-src = <&eeprom_rear_aux>;
 		led-flash-src = <&led_flash_rear_aux>;
 		cam_clk-supply = <&gcc_camss_top_gdsc>;
-		regulator-names = "cam_clk";
+		cam_wl2866d_dvdd1-supply = <&wl2866d_dvdd1>;
+		cam_wl2866d_dvdd2-supply = <&wl2866d_dvdd2>;
+		cam_wl2866d_avdd1-supply = <&wl2866d_avdd1>;
+		cam_wl2866d_avdd2-supply = <&wl2866d_avdd2>;
+		regulator-names = "cam_clk", "cam_wl2866d_dvdd1",
+			"cam_wl2866d_dvdd2", "cam_wl2866d_avdd1",
+			"cam_wl2866d_avdd2";
 		rgltr-cntrl-support;
 		pwm-switch;
-		rgltr-min-voltage = <0>;
-		rgltr-max-voltage = <0>;
-		rgltr-load-current = <0>;
+		rgltr-min-voltage = <0 1050000 1200000 2800000 2800000>;
+		rgltr-max-voltage = <0 1050000 1200000 2800000 2800000>;
+		rgltr-load-current = <0 0 0 0 0>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
 		pinctrl-0 = <&cam_sensor_mclk2_active
