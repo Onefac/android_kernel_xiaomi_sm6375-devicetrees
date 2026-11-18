@@ -109,6 +109,7 @@
 		ti,boost-max-current = <1650000>;
 		ti,thermal-regulation-threshold = <120>;
 		linux,skip-reset;
+		power-supplies = <&rt1711h>;
 	};
 
 	sm5602@71 {
@@ -211,7 +212,7 @@
 };
 
 &qupv3_se10_i2c {
-	rt1711h@4e {
+	rt1711h: rt1711h@4e {
 		compatible = "richtek,rt1711h";
 		reg = <0x4e>;
 		interrupt-parent = <&tlmm>;
