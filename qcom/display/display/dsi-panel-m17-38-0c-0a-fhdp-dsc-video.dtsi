@@ -94,13 +94,13 @@
 				qcom,mdss-dsi-dispparam-flat-mode-on-command-state = "dsi_hs_mode";
 				qcom,mdss-dsi-dispparam-flat-mode-off-command = [39 01 00 00 00 00 03 f0 5a 5a 39 01 00 00 00 00 04 b0 00 89 b1 39 01 00 00 00 00 02 b1 0d 39 01 00 00 00 00 04 b0 00 03 b8 39 01 00 00 00 00 05 b8 ff 8f 01 ff 39 01 00 00 00 00 04 b0 00 f8 b5 39 01 00 00 00 00 0f b5 82 17 17 17 86 fb 0a 80 00 00 00 00 ff 90 39 01 00 00 00 00 03 f0 a5 a5];
 				qcom,mdss-dsi-dispparam-flat-mode-off-command-state = "dsi_hs_mode";
-				qcom,mdss-dsi-dispparam-bc-120hz-command = [39 00 00 00 00 00 03 f0 5a 5a 39 00 00 00 00 00 02 60 01 39 00 00 00 00 00 02 f7 0b 39 01 00 00 00 00 03 f0 a5 a5];
+				qcom,mdss-dsi-dispparam-bc-120hz-command = [39 00 00 40 00 00 03 f0 5a 5a 39 00 00 40 00 00 02 60 01 39 00 00 40 00 00 02 f7 0b 39 01 00 00 00 00 03 f0 a5 a5];
 				qcom,mdss-dsi-dispparam-bc-120hz-command-state = "dsi_hs_mode";
-				qcom,mdss-dsi-dispparam-bc-90hz-command = [39 00 00 00 00 00 03 f0 5a 5a 39 00 00 00 00 00 02 60 01 39 00 00 00 00 00 02 f7 0b 39 01 00 00 00 00 03 f0 a5 a5];
+				qcom,mdss-dsi-dispparam-bc-90hz-command = [39 00 00 40 00 00 03 f0 5a 5a 39 00 00 40 00 00 02 60 01 39 00 00 40 00 00 02 f7 0b 39 01 00 00 00 00 03 f0 a5 a5];
 				qcom,mdss-dsi-dispparam-bc-90hz-command-state = "dsi_hs_mode";
-				qcom,mdss-dsi-dispparam-bc-60hz-command = [39 00 00 00 00 00 03 f0 5a 5a 39 00 00 00 00 00 02 60 21 39 01 00 00 00 00 02 f7 0b];
+				qcom,mdss-dsi-dispparam-bc-60hz-command = [39 00 00 40 00 00 03 f0 5a 5a 39 00 00 40 00 00 02 60 21 39 01 00 00 00 00 02 f7 0b];
 				qcom,mdss-dsi-dispparam-bc-60hz-command-state = "dsi_hs_mode";
-				qcom,mdss-dsi-dispparam-bc-30hz-command = [39 00 00 00 00 00 03 f0 5a 5a 39 00 00 00 00 00 02 60 01 39 00 00 00 00 00 02 f7 0b 39 01 00 00 00 00 03 f0 a5 a5];
+				qcom,mdss-dsi-dispparam-bc-30hz-command = [39 00 00 40 00 00 03 f0 5a 5a 39 00 00 40 00 00 02 60 01 39 00 00 40 00 00 02 f7 0b 39 01 00 00 00 00 03 f0 a5 a5];
 				qcom,mdss-dsi-dispparam-bc-30hz-command-state = "dsi_lp_mode";
 				qcom,compression-mode = "dsc";
 				qcom,mdss-dsc-version = <17>;
