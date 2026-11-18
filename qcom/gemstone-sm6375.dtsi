@@ -225,8 +225,9 @@
 			label = "USB-C";
 			data-role = "device";
 			power-role = "sink";
-			sink-pdos = <PDO_FIXED(5000, 1500, 0)>;
-			op-sink-microwatt = <7500000>;
+			sink-pdos = <PDO_FIXED(5000, 3000, 0)
+				     PDO_FIXED(9000, 2000, 0)>;
+			op-sink-microwatt = <2500000>;
 		};
 	};
 };
