@@ -4,6 +4,7 @@
  */
 
 #include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/iio/qti_power_supply_iio.h>
 #include <dt-bindings/interrupt-controller/irq.h>
 #include <dt-bindings/usb/pd.h>
 
@@ -93,7 +94,7 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 
-	bq25890@6a {
+	bq25890: bq25890@6a {
 		compatible = "ti,bq25890";
 		reg = <0x6a>;
 		interrupt-parent = <&tlmm>;
@@ -112,7 +113,7 @@
 		power-supplies = <&rt1711h>;
 	};
 
-	sm5602@71 {
+	sm5602: sm5602@71 {
 		compatible = "sm,sm5602";
 		reg = <0x71>;
 		interrupt-parent = <&tlmm>;
@@ -276,6 +277,50 @@
 		ln8000_charger,tdie-prot-disable;
 		ln8000_charger,tbus-mon-disable;
 		ln8000_charger,tbat-mon-disable;
+	};
+};
+
+&soc {
+	qcom_cp_manager {
+		compatible = "xiaomi,gemstone-cp-manager";
+		tcpc = <&rt1711h>;
+		main-charger = <&bq25890>;
+		fuel-gauge = <&sm5602>;
+
+		charge-pumps {
+			io-channels = <&sc8551 PSY_IIO_PRESENT>,
+				      <&sc8551 PSY_IIO_CHARGING_ENABLED>,
+				      <&sc8551 PSY_IIO_SC_BATTERY_VOLTAGE>,
+				      <&sc8551 PSY_IIO_SC_BUS_VOLTAGE>,
+				      <&sc8551 PSY_IIO_SC_BUS_CURRENT>,
+				      <&sc8551 PSY_IIO_SC_ALARM_STATUS>,
+				      <&sc8551 PSY_IIO_SC_FAULT_STATUS>,
+				      <&sc8551 PSY_IIO_SC_VBUS_ERROR_STATUS>,
+				      <&ln8000 PSY_IIO_PRESENT>,
+				      <&ln8000 PSY_IIO_CHARGING_ENABLED>,
+				      <&ln8000 PSY_IIO_SC_BATTERY_VOLTAGE>,
+				      <&ln8000 PSY_IIO_SC_BUS_VOLTAGE>,
+				      <&ln8000 PSY_IIO_SC_BUS_CURRENT>,
+				      <&ln8000 PSY_IIO_SC_ALARM_STATUS>,
+				      <&ln8000 PSY_IIO_SC_FAULT_STATUS>,
+				      <&ln8000 PSY_IIO_SC_VBUS_ERROR_STATUS>;
+			io-channel-names = "present",
+					   "charging_enabled",
+					   "sc_battery_voltage",
+					   "sc_bus_voltage",
+					   "sc_bus_current",
+					   "sc_alarm_status",
+					   "sc_fault_status",
+					   "sc_vbus_error_status",
+					   "ln_present",
+					   "ln_charging_enabled",
+					   "ln_battery_voltage",
+					   "ln_bus_voltage",
+					   "ln_bus_current",
+					   "ln_alarm_status",
+					   "ln_fault_status",
+					   "ln_vbus_error_status";
+		};
 	};
 };
 
