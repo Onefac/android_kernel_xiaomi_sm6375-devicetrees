@@ -113,9 +113,10 @@
 		ti,boost-voltage = <5300000>;
 		ti,boost-max-current = <2100000>;
 		linux,skip-reset;
+		power-supplies = <&rt1711h>;
 	};
 
-	rt1711h@4e {
+	rt1711h: rt1711h@4e {
 		compatible = "richtek,rt1711h";
 		reg = <0x4e>;
 		interrupt-parent = <&tlmm>;
