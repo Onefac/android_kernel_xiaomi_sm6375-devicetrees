@@ -4,6 +4,7 @@
  */
 
 #include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/iio/qti_power_supply_iio.h>
 #include <dt-bindings/interrupt-controller/irq.h>
 #include <dt-bindings/usb/pd.h>
 
@@ -89,7 +90,7 @@
 &qupv3_se0_i2c {
 	status = "okay";
 
-	bq27z561@55 {
+	bq27z561: bq27z561@55 {
 		compatible = "ti,bq27z561";
 		reg = <0x55>;
 	};
@@ -157,7 +158,7 @@
 &qupv3_se10_i2c {
 	/delete-node/ awinic@64;
 
-	bq25890@6a {
+	bq25890: bq25890@6a {
 		compatible = "ti,bq25890";
 		reg = <0x6a>;
 		interrupt-parent = <&tlmm>;
@@ -250,6 +251,82 @@
 			sink-pdos = <PDO_FIXED(5000, 3000, 0)
 				     PDO_FIXED(9000, 2000, 0)>;
 			op-sink-microwatt = <2500000>;
+		};
+	};
+};
+
+&soc {
+	qcom_cp_manager {
+		compatible = "xiaomi,veux-cp-manager";
+		tcpc = <&rt1711h>;
+		main-charger = <&bq25890>;
+		fuel-gauge = <&bq27z561>;
+
+		charge-pumps {
+			io-channels = <&sc8551_master PSY_IIO_PRESENT>,
+				      <&sc8551_master PSY_IIO_CHARGING_ENABLED>,
+				      <&sc8551_master PSY_IIO_SC_BATTERY_VOLTAGE>,
+				      <&sc8551_master PSY_IIO_SC_BUS_VOLTAGE>,
+				      <&sc8551_master PSY_IIO_SC_BUS_CURRENT>,
+				      <&sc8551_master PSY_IIO_SC_ALARM_STATUS>,
+				      <&sc8551_master PSY_IIO_SC_FAULT_STATUS>,
+				      <&sc8551_master PSY_IIO_SC_VBUS_ERROR_STATUS>,
+				      <&sc8551_slave PSY_IIO_PRESENT>,
+				      <&sc8551_slave PSY_IIO_CHARGING_ENABLED>,
+				      <&sc8551_slave PSY_IIO_SC_BATTERY_VOLTAGE>,
+				      <&sc8551_slave PSY_IIO_SC_BUS_VOLTAGE>,
+				      <&sc8551_slave PSY_IIO_SC_BUS_CURRENT>,
+				      <&sc8551_slave PSY_IIO_SC_ALARM_STATUS>,
+				      <&sc8551_slave PSY_IIO_SC_FAULT_STATUS>,
+				      <&sc8551_slave PSY_IIO_SC_VBUS_ERROR_STATUS>,
+				      <&ln8000_master PSY_IIO_PRESENT>,
+				      <&ln8000_master PSY_IIO_CHARGING_ENABLED>,
+				      <&ln8000_master PSY_IIO_SC_BATTERY_VOLTAGE>,
+				      <&ln8000_master PSY_IIO_SC_BUS_VOLTAGE>,
+				      <&ln8000_master PSY_IIO_SC_BUS_CURRENT>,
+				      <&ln8000_master PSY_IIO_SC_ALARM_STATUS>,
+				      <&ln8000_master PSY_IIO_SC_FAULT_STATUS>,
+				      <&ln8000_master PSY_IIO_SC_VBUS_ERROR_STATUS>,
+				      <&ln8000_slave PSY_IIO_PRESENT>,
+				      <&ln8000_slave PSY_IIO_CHARGING_ENABLED>,
+				      <&ln8000_slave PSY_IIO_SC_BATTERY_VOLTAGE>,
+				      <&ln8000_slave PSY_IIO_SC_BUS_VOLTAGE>,
+				      <&ln8000_slave PSY_IIO_SC_BUS_CURRENT>,
+				      <&ln8000_slave PSY_IIO_SC_ALARM_STATUS>,
+				      <&ln8000_slave PSY_IIO_SC_FAULT_STATUS>,
+				      <&ln8000_slave PSY_IIO_SC_VBUS_ERROR_STATUS>;
+			io-channel-names = "present",
+					   "charging_enabled",
+					   "sc_battery_voltage",
+					   "sc_bus_voltage",
+					   "sc_bus_current",
+					   "sc_alarm_status",
+					   "sc_fault_status",
+					   "sc_vbus_error_status",
+					   "present_slave",
+					   "charging_enabled_slave",
+					   "sc_battery_voltage_slave",
+					   "sc_bus_voltage_slave",
+					   "sc_bus_current_slave",
+					   "sc_alarm_status_slave",
+					   "sc_fault_status_slave",
+					   "sc_vbus_error_status_slave",
+					   "ln_present",
+					   "ln_charging_enabled",
+					   "ln_battery_voltage",
+					   "ln_bus_voltage",
+					   "ln_bus_current",
+					   "ln_alarm_status",
+					   "ln_fault_status",
+					   "ln_vbus_error_status",
+					   "ln_present_slave",
+					   "ln_charging_enabled_slave",
+					   "ln_battery_voltage_slave",
+					   "ln_bus_voltage_slave",
+					   "ln_bus_current_slave",
+					   "ln_alarm_status_slave",
+					   "ln_fault_status_slave",
+					   "ln_vbus_error_status_slave";
 		};
 	};
 };
