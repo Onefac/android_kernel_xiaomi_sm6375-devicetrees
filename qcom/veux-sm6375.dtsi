@@ -60,6 +60,20 @@
 		 0x2e 0x74>;	/* override x2 */
 };
 
+&usb0 {
+	usb-role-switch;
+
+	port {
+		usb_port0: endpoint {
+			remote-endpoint = <&usb_port0_connector>;
+		};
+	};
+
+	dwc3@4e00000 {
+		dr_mode = "otg";
+	};
+};
+
 &qupv3_se8_i2c {
 	qcom,i2c-touch-active = "goodix,gt9896";
 
@@ -174,6 +188,10 @@
 		ti,boost-max-current = <2100000>;
 		linux,skip-reset;
 		power-supplies = <&rt1711h>;
+
+		usb_otg_vbus: usb-otg-vbus {
+			regulator-name = "usb_otg_vbus";
+		};
 	};
 
 	sc8551_master: sc8551-charger@66 {
@@ -242,20 +260,40 @@
 		interrupts = <100 IRQ_TYPE_LEVEL_LOW>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&rt1711h_int_n>;
+		vbus-supply = <&otg_vbus>;
+		post-init-providers = <&otg_vbus>;
 
 		connector {
 			compatible = "usb-c-connector";
 			label = "USB-C";
-			data-role = "device";
-			power-role = "sink";
+			data-role = "dual";
+			power-role = "dual";
+			try-power-role = "sink";
+			source-pdos = <PDO_FIXED(5000, 1500, PDO_FIXED_USB_COMM)>;
 			sink-pdos = <PDO_FIXED(5000, 3000, 0)
 				     PDO_FIXED(9000, 2000, 0)>;
 			op-sink-microwatt = <2500000>;
+
+			port {
+				usb_port0_connector: endpoint {
+					remote-endpoint = <&usb_port0>;
+				};
+			};
 		};
 	};
 };
 
 &soc {
+	otg_vbus: regulator-otg-vbus {
+		compatible = "regulator-fixed";
+		regulator-name = "otg_vbus";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		gpio = <&tlmm 98 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		vin-supply = <&usb_otg_vbus>;
+	};
+
 	qcom_cp_manager {
 		compatible = "xiaomi,veux-cp-manager";
 		tcpc = <&rt1711h>;
